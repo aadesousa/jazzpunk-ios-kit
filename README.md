@@ -7,9 +7,14 @@ consoles. This kit converts it into a Unity 2022.3 project that runs on a phone,
 - **Nothing from the game is in this repository.** You need to own it (Steam, Windows version).
 - **The app you build contains the game. Do not share it, the project or the Xcode project.**
 - **A game controller is required.** There are no touch controls.
-- **No build has run on an iPhone yet.** What has been tested is listed below. Expect surprises, and please report them.
+- **It runs on a real iPhone.** The first level and the start of the second have been played there and were very stable. Later levels have only been
+  tested on a PC so far, see below. Please report any surprises.
 
 ## What works, and what is untested
+
+Tested on a real iPhone (an early test build, played by the owner of this repository):
+
+- the first level and the beginning of the second: no problems, and very stable
 
 Tested in a Windows build made from the same converted project, played with a simulated controller:
 
@@ -24,10 +29,11 @@ being checked from a fresh copy; `tools/build_ipa.sh` has not been run in this f
 
 Not tested:
 
-- **anything on a real iPhone or iPad**: starting, speed, heat, memory, sound, saving, a real controller, vibration
+- **on a real iPhone**: anything after the beginning of the second level, long sessions, and every movie. Saving and vibration have not been
+  reported on yet
+- iPads
 - the rest of the last level and the credits
 - one unbroken playthrough
-- every movie on the phone
 
 Different from the original:
 
