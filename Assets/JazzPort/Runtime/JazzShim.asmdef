@@ -1,0 +1,11 @@
+{
+  "name": "JazzShim",
+  "rootNamespace": "JazzShim",
+  "references": [
+    "UnityEngine.UI"
+  ],
+  "autoReferenced": true,
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": []
+}

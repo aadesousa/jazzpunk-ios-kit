@@ -1,0 +1,12 @@
+{
+  "name": "JazzPort.Editor",
+  "references": [
+    "JazzShim"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": true,
+  "overrideReferences": true,
+  "precompiledReferences": []
+}
