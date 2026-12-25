@@ -143,6 +143,16 @@ namespace JazzShim
             Pad.lx = Pad.ly = 0f; Debug.Log("[JazzTest] moved: sailed past " + n + " checkpoints, next " + k + ", other boat at " + (ed != null ? ed.transform.position.ToString("0.0") : "none"));
         }
 
+        static void Fields(string n) // the current values of every script on an object and its children
+        {
+            var t = Seek(n); if (t == null) return;
+            foreach (var o in t.GetComponentsInChildren<MonoBehaviour>(true))
+            {
+                if (o == null) continue; var b = new System.Text.StringBuilder("[JazzTest] fields: " + PathOf(o.transform) + " " + o.GetType().Name + (o.isActiveAndEnabled ? "" : " OFF"));
+                foreach (var i in o.GetType().GetFields(Any)) if (i.FieldType.IsPrimitive || i.FieldType == typeof(string) || i.FieldType == typeof(Vector2) || i.FieldType == typeof(Vector3) || typeof(Object).IsAssignableFrom(i.FieldType)) b.Append(' ').Append(i.Name).Append('=').Append(i.GetValue(o));
+                Debug.Log(b.ToString());
+            }
+        }
         static void List(float r)
         {
             var c = Camera.main; if (c == null) { Debug.LogWarning("[JazzTest] list: no camera"); return; } var l = new List<KeyValuePair<float, string>>();

@@ -62,7 +62,7 @@ namespace JazzPort
         static void Settings()
         {
             var ios = NamedBuildTarget.iOS;
-            PlayerSettings.companyName = "Jazzpunk"; PlayerSettings.productName = "Jazzpunk"; PlayerSettings.SetApplicationIdentifier(ios, "local.jazzpunk.game"); PlayerSettings.bundleVersion = "1.0.2"; PlayerSettings.iOS.buildNumber = "2";
+            PlayerSettings.companyName = "Jazzpunk"; PlayerSettings.productName = "Jazzpunk"; PlayerSettings.SetApplicationIdentifier(ios, "local.jazzpunk.game"); PlayerSettings.bundleVersion = "1.0.3"; PlayerSettings.iOS.buildNumber = "3";
             PlayerSettings.colorSpace = ColorSpace.Gamma; // what the game was made in
             PlayerSettings.SetScriptingBackend(ios, ScriptingImplementation.IL2CPP); PlayerSettings.SetApiCompatibilityLevel(ios, ApiCompatibilityLevel.NET_Unity_4_8); PlayerSettings.SetManagedStrippingLevel(ios, ManagedStrippingLevel.Minimal);
             PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.iOS, false); PlayerSettings.SetGraphicsAPIs(BuildTarget.iOS, new[] { GraphicsDeviceType.Metal });

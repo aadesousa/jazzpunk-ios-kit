@@ -101,6 +101,7 @@ namespace JazzShim
                     case "tp": Put(line.Trim().Substring(3)); hold = 0.6f; break;
                     case "body": BodyState(line.Trim().Substring(5)); break;
                     case "list": List(f(1)); break;
+                    case "fields": Fields(line.Trim().Substring(7)); break;
                     case "record": Record(p[1]); break;
                     case "recordend": RecordEnd(); break;
                     case "quit": RecordEnd(); Application.Quit(); break;

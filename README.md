@@ -18,7 +18,8 @@ Tested on a real iPhone (an early test build, played by the owner of this reposi
 
 Tested in a Windows build made from the same converted project, played with a simulated controller:
 
-- the story levels from the first station to the last level's boat race, one level at a time, with helper commands and shortcuts here and there
+- the story levels from the first station to the credits, one level at a time, with helper commands and shortcuts here and there
+- all 15 movies
 - picking up and using things, talking, menus, saving, sound effects, speech and music
 - every script and every reference in the converted project is checked automatically
 
@@ -32,7 +33,6 @@ Not tested:
 - **on a real iPhone**: anything after the beginning of the second level, long sessions, and every movie. Saving and vibration have not been
   reported on yet
 - iPads
-- the rest of the last level and the credits
 - one unbroken playthrough
 
 Different from the original:
@@ -170,7 +170,8 @@ Connect a Bluetooth or USB-C controller (Xbox, PlayStation, Backbone or any othe
 |---|---|
 | Left stick, right stick | walk, look |
 | A | use, talk, pick up |
-| B | jump, leave |
+| B | leave, put back |
+| X | jump |
 | Y | next item |
 | Right trigger | use the item in your hand |
 
