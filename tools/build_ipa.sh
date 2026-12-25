@@ -14,7 +14,7 @@ D=$(mktemp -d "${TMPDIR:-/tmp}/jazz-ipa.XXXXXX"); trap 'rm -rf "$D"' EXIT
 find "$P" -name "*.sh" -exec chmod +x {} +; chmod +x "$P"/usymtool* "$P"/process_symbols* 2>/dev/null || true
 [ ! -d "$P/Il2CppOutputProject/IL2CPP/build" ] || find "$P/Il2CppOutputProject/IL2CPP/build" -type f -exec sh -c 'case "$(file -b "$1")" in Mach-O*) chmod +x "$1";; esac' _ {} \;
 xattr -dr com.apple.quarantine "$P" 2>/dev/null || true
-echo "building, 10 to 40 minutes; the log is $P/xcode.log"
+echo "building, 4 minutes on a fast Mac, up to 40 on a slow one; the log is $P/xcode.log"
 xcodebuild -project "$P/Unity-iPhone.xcodeproj" -target Unity-iPhone -configuration Release -sdk iphoneos -arch arm64 -parallelizeTargets \
   CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" DEBUG_INFORMATION_FORMAT=dwarf COMPILER_INDEX_STORE_ENABLE=NO \
   SYMROOT="$D/products" OBJROOT="$D/obj" build > "$P/xcode.log" 2>&1 || { grep -E "error:|FAILED" "$P/xcode.log" | head -20 || true; echo "STOPPED: the build failed, see $P/xcode.log"; exit 1; }

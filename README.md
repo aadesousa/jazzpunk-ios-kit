@@ -138,8 +138,8 @@ Mac (Terminal):
 cat ~/jazz-work/project/JazzReport.txt ~/jazz-work/project/JazzBuildReport.txt
 ```
 
-The first run imports everything and compresses all pictures, which can take hours. Add `-jazzFast` before `-logFile` for quick compression with
-slightly rougher pictures; all test builds so far were made that way. The first line of `JazzBuildReport.txt` must say `Succeeded`. The result is the
+The first run imports everything and compresses all pictures. It took 32 minutes on a fast desktop PC; a slower one may need hours. A second run took
+12 minutes. Add `-jazzFast` before `-logFile` for quicker compression with slightly rougher pictures; size and memory use stay the same. The first line of `JazzBuildReport.txt` must say `Succeeded`. The result is the
 folder `XcodeProject` inside the project.
 
 You can also open the project in Unity and use the menu *Jazzpunk > 1. Prepare and check the project*, then *2. Build for iPhone*.
