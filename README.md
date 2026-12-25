@@ -25,8 +25,8 @@ Tested in a Windows build made from the same converted project, played with a si
 
 Also tested: the iPhone app builds and has the right contents (64-bit, iOS 14 or newer, controller support).
 
-This guide itself: steps 1 to 3 were followed from a fresh copy of this kit and passed. Steps 4 and 5 worked in the author's own setup, but are still
-being checked from a fresh copy; `tools/build_ipa.sh` has not been run in this form yet.
+This guide itself: steps 1 to 3 were followed word for word from a fresh copy of this kit. The project it made then went through step 4 (Unity on Windows)
+and step 5 B (`tools/build_ipa.sh` on a Mac), and gave a complete IPA. Step 5 A, Unity on a Mac, and steps 1 to 3 on WSL or macOS have not been tried.
 
 Not tested:
 
