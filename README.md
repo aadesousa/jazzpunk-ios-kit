@@ -3,54 +3,25 @@
 Builds an iPhone app from **your own Windows copy** of *Jazzpunk: Director's Cut*. The game was made with Unity 4.7 for computers and
 consoles. This kit converts it into a Unity 2022.3 project that runs on a phone, using your files on your computer.
 
-- Unofficial. Not connected with, or approved by, Necrophone Games, Adult Swim Games, Unity or Apple.
-- **Nothing from the game is in this repository.** You need to own it (Steam, Windows version).
+- **Unofficial.** Not connected with, or approved by, Necrophone Games, Adult Swim Games, Unity or Apple.
+- **No game files and no game code are in this repository, and no app is distributed.** You need to own the game (Steam, Windows version) and
+  build the app yourself.
 - **The app you build contains the game. Do not share it, the project or the Xcode project.**
 - **A game controller is required.** There are no touch controls.
 - **It runs on a real iPhone.** The first level and the start of the second have been played there and were very stable. Later levels have only been
-  tested on a PC so far, see below. Please report any surprises.
+  tested on a PC so far, see [What works, and what is untested](#what-works-and-what-is-untested). Please report any surprises.
 
-## What works, and what is untested
-
-Tested on a real iPhone (an early test build, played by the owner of this repository):
-
-- the first level and the beginning of the second: no problems, and very stable
-
-Tested in a Windows build made from the same converted project, played with a simulated controller:
-
-- the story levels from the first station to the credits, one level at a time, with helper commands and shortcuts here and there
-- all 15 movies
-- picking up and using things, talking, menus, saving, sound effects, speech and music
-- every script and every reference in the converted project is checked automatically
-
-Also tested: the iPhone app builds and has the right contents (64-bit, iOS 14 or newer, controller support).
-
-This guide itself: steps 1 to 3 were followed word for word from a fresh copy of this kit. The project it made then went through step 4 (Unity on Windows)
-and step 5 B (`tools/build_ipa.sh` on a Mac), and gave a complete IPA. Step 5 A, Unity on a Mac, and steps 1 to 3 on WSL or macOS have not been tried.
-
-Not tested:
-
-- **on a real iPhone**: anything after the beginning of the second level, long sessions, and every movie. Saving and vibration have not been
-  reported on yet
-- iPads
-- one unbroken playthrough
-
-Different from the original:
-
-- Phones have no Steam. All Steam functions return nothing: no achievements, no cloud saves.
-- **The DLC (Flavour Nexus) stays locked.** The game asks Steam whether you own it, and there is no Steam. The kit does not change that
-  check, does not convert the DLC's own files, and will not get an option for it.
-- PlayStation rumble became phone vibration. Switch it in the controller options with Y.
-- The lighting code and many shaders were rewritten or translated by machine. Small differences in look are likely. One noise effect
-  (`Hidden/NoiseAndGrainDX11`) has no replacement, and light probes of five levels are not carried over.
-
-Saves, settings and a readable log (`Jazzpunk-log.txt`) are in the Files app under *On My iPhone > Jazzpunk*.
+The steps, in short: check your copy of the game (step 2), convert it on Linux or WSL (step 3), let Unity make an Xcode project (step 4), let a
+Mac make the app (step 5), install it and play (step 6).
 
 ## What you need
 
 | | Exact version | Notes |
 |---|---|---|
 | Jazzpunk: Director's Cut | the Windows version from Steam | checked file by file; other versions are refused |
+| iPhone | iOS 14 or newer | only one phone has been tried, with iOS 27 |
+| Game controller | Bluetooth or USB-C: Xbox, PlayStation, Backbone or another MFi controller | required; only a Backbone One has been tried |
+| A way to install the app | Xcode with your Apple ID, or a sideloading program (SideStore, AltStore, Sideloadly) for the unsigned IPA | see step 5 |
 | Linux, or Windows 11 with WSL | Ubuntu 24.04 tested | 16 GB of memory (or 8 GB plus 10 GB of swap). macOS should work too but is untested |
 | Python | 3.9 or newer | nothing to install besides Python itself |
 | .NET SDK | 10.0 | |
@@ -164,7 +135,7 @@ With a free Apple ID the app stops after 7 days and has to be signed again. Your
 
 ## Step 6: play
 
-Connect a Bluetooth or USB-C controller (Xbox, PlayStation, Backbone or any other MFi controller). Without one, the game asks for it.
+Install the app (step 5), then connect a Bluetooth or USB-C controller (Xbox, PlayStation, Backbone or any other MFi controller). Without one, the game asks for it.
 
 | | |
 |---|---|
@@ -174,6 +145,75 @@ Connect a Bluetooth or USB-C controller (Xbox, PlayStation, Backbone or any othe
 | X | jump |
 | Y | next item |
 | Right trigger | use the item in your hand |
+
+The game's menus are worked with the controller, as on a PC with an Xbox controller. Vibration: the phone vibrates in place of the controller.
+Switch it in the game's controller options with Y.
+
+## Where the game files go on the phone
+
+Nowhere: there is nothing to copy to the phone. The game's data is converted on your computer and built into the app, which is why the app must
+not be shared.
+
+What the app keeps in its own folder, which the Files app shows under *On My iPhone > Jazzpunk*:
+
+| File | What it is |
+|---|---|
+| `JazzpunkSettings.txt` | settings and saves |
+| `SaveGameScreens` | pictures the game takes for its saves |
+| `Jazzpunk-log.txt` | a readable log; `Jazzpunk-log-previous.txt` is the run before |
+
+Deleting the app deletes these too.
+
+## What works, and what is untested
+
+Tested on a real iPhone (one phone: an iPhone with the A19 Pro chip, iOS 27 and a Backbone One controller; an early test build, played by the
+owner of this repository):
+
+- the first level and the beginning of the second: no problems, and very stable
+
+Tested in a Windows build made from the same converted project, played with a simulated controller:
+
+- the story levels from the first station to the credits, one level at a time, with helper commands and shortcuts here and there
+- all 15 movies
+- picking up and using things, talking, menus, saving, sound effects, speech and music
+- every script and every reference in the converted project is checked automatically
+
+Also tested: the iPhone app builds and has the right contents (64-bit, iOS 14 or newer, controller support).
+
+This guide itself: steps 1 to 3 were followed word for word from a fresh copy of this kit. The project it made then went through step 4 (Unity on Windows)
+and step 5 B (`tools/build_ipa.sh` on a Mac), and gave a complete IPA. Step 5 A, Unity on a Mac, and steps 1 to 3 on WSL or macOS have not been tried.
+
+Not tested:
+
+- **on a real iPhone**: anything after the beginning of the second level, long sessions, and every movie. Saving and vibration have not been
+  reported on yet
+- iPads, other iPhones and other controllers
+- one unbroken playthrough
+
+## Known problems
+
+Different from the original:
+
+- Phones have no Steam. All Steam functions return nothing: no achievements, no cloud saves.
+- **The DLC (Flavour Nexus) stays locked.** The game asks Steam whether you own it, and there is no Steam. The kit does not change that
+  check, does not convert the DLC's own files, and will not get an option for it.
+- PlayStation rumble became phone vibration. Switch it in the controller options with Y.
+- The lighting code and many shaders were rewritten or translated by machine. Small differences in look are likely. One noise effect
+  (`Hidden/NoiseAndGrainDX11`) has no replacement, and light probes of five levels are not carried over.
+
+Other things to know:
+
+- **D-pad in menus.** On the one controller tried, the d-pad only registered "up" in menus. The same happened in an official iOS game with that
+  controller, so the cause is the controller or iOS, not this kit. The left stick works in menus.
+- **Xcode 27 does not work.** Apps made by this Unity version with the iOS 27 SDK do not start. `tools/build_ipa.sh` stops unless Xcode is 26.
+- With a free Apple ID the app stops after 7 days and has to be signed again.
+- More in [Common errors](#common-errors).
+
+## Reporting a problem
+
+Open an [issue](https://github.com/aadesousa/jazzpunk-ios-kit/issues). Say which step failed and the exact message, or for a problem in the game:
+your iPhone model, iOS version and controller, where in the game it happened, and attach `Jazzpunk-log.txt` from the app's folder.
+**Never post game files, the converted project, the Xcode project or the app, and do not ask for them.**
 
 ## Common errors
 
@@ -202,6 +242,14 @@ Connect a Bluetooth or USB-C controller (Xbox, PlayStation, Backbone or any othe
 - A Windows test build: Unity arguments `-buildTarget Win64 -executeMethod JazzPort.JazzMenu.WindowsBatch -jazzWindows`. Started with `-jazzTest steps.txt`
   it plays by itself; the steps are listed in `JazzTest.cs` and `JazzWalk.cs`.
 
-## Licence
+## Licence and credits
 
-MIT for the code in this repository, see [LICENSE](LICENSE) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). The game is not covered.
+MIT for the code in this repository, see [LICENSE](LICENSE). The game is not covered.
+
+The kit builds on these projects. None of them is included; details and licences are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+- [AssetRipper](https://github.com/AssetRipper/AssetRipper) 2.0.0 reads the game's data
+- [Mono.Cecil](https://github.com/jbevain/cecil) rewrites the game's compiled code, and [Roslyn](https://github.com/dotnet/roslyn) compiles the port
+- [FFmpeg](https://ffmpeg.org) with x264 converts the movies
+- Unity 2022.3 and Xcode make the app. The lit shaders are modelled on Unity's built-in shaders (MIT)
+- *Jazzpunk: Director's Cut* is by Necrophone Games, published by Adult Swim Games
